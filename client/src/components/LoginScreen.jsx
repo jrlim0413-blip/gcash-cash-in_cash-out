@@ -38,7 +38,7 @@ const CAROUSEL_SLIDES = [
     description:
       'Track capital top-ups, 7-Eleven/bank transfers, operational expenses, and net operating profit in one corporate ledger.',
     metricLabel: 'Cloud Persistence',
-    metricValue: 'Supabase Live',
+    metricValue: 'Real-Time Cloud',
     icon: TrendingUp
   }
 ];
