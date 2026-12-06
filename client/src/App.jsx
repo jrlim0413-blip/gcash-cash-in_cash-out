@@ -151,21 +151,21 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFF] text-slate-900">
-      {/* Corporate Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+      {/* GCash Partner White Header */}
+      <header className="sticky top-0 z-20 border-b border-blue-100/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-3">
             <img
               src="/logo.png"
               alt="Brand Logo"
-              className="h-9 w-9 rounded-full object-cover ring-1 ring-slate-200"
+              className="h-9 w-9 rounded-full object-cover ring-2 ring-blue-100"
             />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-semibold tracking-tight text-slate-950">
+                <h1 className="text-sm font-bold tracking-tight text-slate-950">
                   {settings?.business_name || 'GCash Operations & Treasury'}
                 </h1>
-                <span className="hidden rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#007DFE] sm:inline-block">
+                <span className="hidden rounded-full bg-[#EBF4FF] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#007DFE] sm:inline-block">
                   GCash Partner
                 </span>
               </div>
@@ -175,8 +175,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <nav className="flex items-center gap-1 overflow-x-auto">
+          {/* Pill Navigation Tabs */}
+          <nav className="flex items-center gap-1 overflow-x-auto rounded-full border border-blue-100 bg-[#F5F9FF] p-1">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -185,10 +185,10 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     active
                       ? 'bg-[#007DFE] text-white'
-                      : 'text-slate-600 hover:bg-blue-50 hover:text-[#007DFE]'
+                      : 'text-slate-600 hover:bg-white hover:text-[#007DFE]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -198,17 +198,17 @@ export default function App() {
             })}
           </nav>
 
-          {/* Period Filter & Refresh */}
+          {/* Period Filter, Refresh & Sign Out */}
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
+            <div className="inline-flex rounded-full border border-blue-100 bg-[#F5F9FF] p-0.5">
               {PERIODS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => setPeriod(p.id)}
-                  className={`rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     period === p.id
-                      ? 'bg-[#007DFE] text-white shadow-xs'
+                      ? 'bg-[#007DFE] text-white'
                       : 'text-slate-500 hover:text-[#007DFE]'
                   }`}
                 >

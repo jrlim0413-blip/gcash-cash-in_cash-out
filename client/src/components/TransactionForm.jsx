@@ -177,7 +177,7 @@ export default function TransactionForm({ summary, settings, onSubmit }) {
 
         {/* Quick Amount Chips */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Quick:
           </span>
           {quickAmounts.map((q) => (
@@ -185,7 +185,7 @@ export default function TransactionForm({ summary, settings, onSubmit }) {
               key={q}
               type="button"
               onClick={() => handleAmountChange(String(q))}
-              className="font-mono-num rounded border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+              className="font-mono-num rounded-full border border-blue-100 bg-[#F5F9FF] px-3 py-1 text-xs font-semibold text-[#007DFE] transition-colors hover:border-[#007DFE] hover:bg-[#007DFE] hover:text-white"
             >
               ₱{q.toLocaleString()}
             </button>
