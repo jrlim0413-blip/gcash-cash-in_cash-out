@@ -88,6 +88,10 @@ if (fs.existsSync(clientDist)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Treasury API server (Supabase) running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Treasury API server (Supabase) running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;

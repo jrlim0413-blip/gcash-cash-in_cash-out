@@ -2,6 +2,7 @@
   "name": "cashin-cashout-treasury",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "node dev.js",
     "dev:server": "npm --prefix server run dev",
