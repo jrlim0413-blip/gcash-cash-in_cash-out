@@ -21,7 +21,7 @@ export default function BalanceHeader({ summary, settings }) {
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-50 text-blue-600">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-50 text-[#007DFE]">
                 <Wallet className="h-4 w-4" />
               </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -48,7 +48,7 @@ export default function BalanceHeader({ summary, settings }) {
           </div>
           <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full bg-blue-600 transition-all duration-300"
+              className="h-full bg-[#007DFE] transition-all duration-300"
               style={{ width: `${gcashPct}%` }}
             />
           </div>
@@ -121,7 +121,7 @@ export default function BalanceHeader({ summary, settings }) {
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#007DFE] text-white">
                 <TrendingUp className="h-4 w-4" />
               </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">

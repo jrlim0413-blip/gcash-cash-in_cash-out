@@ -181,7 +181,7 @@ export default function SettingsTab({ settings, onSave }) {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
+            className="rounded-md bg-[#007DFE] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0066E0] disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save Configuration'}
           </button>

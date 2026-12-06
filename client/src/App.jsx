@@ -150,9 +150,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#F8FAFF] text-slate-900">
       {/* Corporate Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-slate-200/90 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-3">
             <img
@@ -187,8 +187,8 @@ export default function App() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-slate-950 text-white'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-[#007DFE] text-white'
+                      : 'text-slate-600 hover:bg-blue-50 hover:text-[#007DFE]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -208,8 +208,8 @@ export default function App() {
                   onClick={() => setPeriod(p.id)}
                   className={`rounded px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     period === p.id
-                      ? 'bg-white text-slate-950 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-900'
+                      ? 'bg-[#007DFE] text-white shadow-xs'
+                      : 'text-slate-500 hover:text-[#007DFE]'
                   }`}
                 >
                   {p.label}
