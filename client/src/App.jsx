@@ -161,9 +161,14 @@ export default function App() {
               className="h-9 w-9 rounded-full object-cover ring-1 ring-slate-200"
             />
             <div>
-              <h1 className="text-sm font-semibold tracking-tight text-slate-950">
-                {settings?.business_name || 'GCash Operations & Treasury'}
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-sm font-semibold tracking-tight text-slate-950">
+                  {settings?.business_name || 'GCash Operations & Treasury'}
+                </h1>
+                <span className="hidden rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#007DFE] sm:inline-block">
+                  GCash Partner
+                </span>
+              </div>
               <p className="text-[11px] font-medium text-slate-400">
                 Connected Wallet & Cash Drawer Ledger
               </p>
