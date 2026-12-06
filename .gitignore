@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables & secrets (NEVER upload to GitHub)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+*.local
+
+# Production builds & Vite cache
+dist/
+client/dist/
+.vite/
+client/.vite/
+
+# Local SQLite database & backup files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+server/ledger.db*
+
+# Logs & debug files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+coverage/
