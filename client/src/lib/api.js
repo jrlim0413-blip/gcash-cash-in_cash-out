@@ -1,8 +1,26 @@
 const API_BASE = '/api';
+const TOKEN_KEY = 'treasury_auth_token';
+
+export function getAuthToken() {
+  return localStorage.getItem(TOKEN_KEY) || '';
+}
+
+export function setAuthToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+}
+
+export function clearAuthToken() {
+  localStorage.removeItem(TOKEN_KEY);
+}
 
 async function request(path, options = {}) {
+  const token = getAuthToken();
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers
+    },
     ...options
   });
   const text = await res.text();
@@ -19,6 +37,10 @@ async function request(path, options = {}) {
     }
   }
   if (!res.ok) {
+    if (res.status === 401 && !path.startsWith('/auth/login')) {
+      clearAuthToken();
+      window.dispatchEvent(new Event('treasury:unauthorized'));
+    }
     throw new Error(
       data.error ||
         (res.status === 500
@@ -30,6 +52,18 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  getAuthStatus: () => request('/auth/status'),
+  login: (payload) =>
+    request('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  setupAdmin: (payload) =>
+    request('/auth/setup', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  getMe: () => request('/auth/me'),
   getSummary: (period = 'today') => request(`/summary?period=${encodeURIComponent(period)}`),
   getEntries: (params = {}) => {
     const qs = new URLSearchParams();

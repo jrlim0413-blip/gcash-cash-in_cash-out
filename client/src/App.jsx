@@ -2,16 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   LayoutDashboard,
+  LogOut,
   RefreshCw,
   Settings,
   WalletCards
 } from 'lucide-react';
-import { api, formatPHP } from './lib/api';
+import { api, clearAuthToken, formatPHP, getAuthToken } from './lib/api';
 import BalanceHeader from './components/BalanceHeader';
 import TransactionForm from './components/TransactionForm';
 import CashflowTab from './components/CashflowTab';
 import LedgerTable from './components/LedgerTable';
 import SettingsTab from './components/SettingsTab';
+import LoginScreen from './components/LoginScreen';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -28,6 +30,10 @@ const PERIODS = [
 ];
 
 export default function App() {
+  const [authReady, setAuthReady] = useState(false);
+  const [needsSetup, setNeedsSetup] = useState(false);
+  const [user, setUser] = useState(null);
+
   const [activeTab, setActiveTab] = useState('overview');
   const [period, setPeriod] = useState('today');
   const [summary, setSummary] = useState(null);
@@ -38,11 +44,35 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const status = await api.getAuthStatus();
+        setNeedsSetup(Boolean(status.needsSetup));
+        if (!status.needsSetup && getAuthToken()) {
+          const me = await api.getMe();
+          setUser(me.user);
+        }
+      } catch (err) {
+        setError(err.message || 'Unable to reach auth service.');
+      } finally {
+        setAuthReady(true);
+      }
+    };
+    checkAuth();
+
+    const onUnauthorized = () => {
+      setUser(null);
+    };
+    window.addEventListener('treasury:unauthorized', onUnauthorized);
+    return () => window.removeEventListener('treasury:unauthorized', onUnauthorized);
+  }, []);
+
   const loadData = useCallback(async () => {
+    if (!user) return;
     try {
       setError('');
-      const category =
-        activeTab === 'cashflow' ? 'ALL' : 'ALL';
+      const category = 'ALL';
       const [sumData, entriesData, settingsData] = await Promise.all([
         api.getSummary(period),
         api.getEntries({
@@ -61,11 +91,20 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }, [period, typeFilter, search, activeTab]);
+  }, [user, period, typeFilter, search]);
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    if (user) {
+      loadData();
+    }
+  }, [user, loadData]);
+
+  const handleLogout = () => {
+    clearAuthToken();
+    setUser(null);
+    setSummary(null);
+    setEntries([]);
+  };
 
   const handleCreateEntry = async (payload) => {
     await api.createEntry({ ...payload, period });
@@ -89,6 +128,26 @@ export default function App() {
   const cashflowEntries = entries.filter((e) =>
     ['CAPITAL_ADD', 'TRANSFER', 'EXPENSE', 'DRAW', 'OPENING_PROFIT'].includes(e.entry_type)
   );
+
+  if (!authReady) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-xs font-medium text-slate-500">
+        Loading Treasury...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <LoginScreen
+        needsSetup={needsSetup}
+        onAuthenticated={(authedUser) => {
+          setNeedsSetup(false);
+          setUser(authedUser);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -159,6 +218,15 @@ export default function App() {
               className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title={`Sign out (${user.full_name || user.username})`}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
             </button>
           </div>
         </div>

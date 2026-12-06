@@ -482,3 +482,43 @@ export async function updateSettings(updates) {
 
   return getSettings();
 }
+
+export async function getUserCount() {
+  const client = ensureClient();
+  const { count, error } = await client
+    .from('app_users')
+    .select('id', { count: 'exact', head: true });
+  if (error) throw new Error(error.message);
+  return count ?? 0;
+}
+
+export async function findUserByUsername(username) {
+  const client = ensureClient();
+  const { data, error } = await client
+    .from('app_users')
+    .select('*')
+    .eq('username', String(username || '').trim().toLowerCase())
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export async function createUser({ username, full_name, password_hash, role = 'ADMIN' }) {
+  const client = ensureClient();
+  const cleanUser = String(username || '').trim().toLowerCase();
+  if (!cleanUser || cleanUser.length < 3) {
+    throw new Error('Username must be at least 3 characters.');
+  }
+  const { data, error } = await client
+    .from('app_users')
+    .insert({
+      username: cleanUser,
+      full_name: String(full_name || 'Administrator').trim(),
+      password_hash,
+      role
+    })
+    .select('id, username, full_name, role, created_at')
+    .single();
+  if (error) throw new Error(error.message);
+  return data;
+}

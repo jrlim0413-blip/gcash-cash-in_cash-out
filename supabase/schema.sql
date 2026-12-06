@@ -37,3 +37,15 @@ ON CONFLICT (key) DO NOTHING;
 -- Allow backend server access when using anon/publishable key
 ALTER TABLE ledger_entries DISABLE ROW LEVEL SECURITY;
 ALTER TABLE settings DISABLE ROW LEVEL SECURITY;
+
+-- Users table for authentication
+CREATE TABLE IF NOT EXISTS app_users (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  username TEXT NOT NULL UNIQUE,
+  full_name TEXT NOT NULL DEFAULT 'Administrator',
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'ADMIN',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE app_users DISABLE ROW LEVEL SECURITY;
